@@ -8,5 +8,5 @@ build/
 .vscode/
 .DS_Store
 *.log
-secret.properties
+secrets.properties
 .env
