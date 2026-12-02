@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - shoplite-network
+
+  api:
+    build: ./app
+    restart: on-failure
+    ports:
+      - "${HTTP_PORT}:8080"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${PG_DB}
+      DB_USER: ${PG_USER}
+      DB_PASSWORD: ${PG_PASSWORD}
+    depends_on:
+      - postgres
+    networks:
+      - shoplite-network
+
+volumes:
+  pgdata:
+
+networks:
+  shoplite-network:
