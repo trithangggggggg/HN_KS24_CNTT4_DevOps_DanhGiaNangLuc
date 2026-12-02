@@ -1,3 +1,10 @@
 #!/bin/sh
 # Mục 4.1.2 – chạy trang tĩnh bằng image nginx có sẵn. Viết lệnh bên dưới.
 # Script phải chạy được nhiều lần liên tiếp mà không lỗi.
+#!/bin/bash
+docker run -d \
+  --name nginx-tinh \
+  --restart always \
+  -p 8083:80 \
+  -v "$(pwd)/intern/site:/usr/share/nginx/html:ro" \
+  nginx:1.26-alpine
